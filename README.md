@@ -46,8 +46,10 @@ The JSON reporter includes passing and failing cases. Set `PLAYWRIGHT_JSON_OUTPU
 
 ## Hosted demo
 
+[Hosted UI](https://warehouse-management-ui-9ep4.onrender.com/) · [Browser login](https://warehouse-management-ui-9ep4.onrender.com/login) · [Hosted API](https://warehouse-management-api-rfmc.onrender.com/) · [API health](https://warehouse-management-api-rfmc.onrender.com/health/)
+
 Hosted demo usernames are `demo_admin`, `demo_auditor` and `demo_technician`. Share the distinct passwords through the assessment form only.
 
 The two Render Blueprints configure the UI static site and the API with persistent PostgreSQL. Create or import the API Blueprint, set its demo passwords and note the API origin. Import the UI Blueprint with that origin as `VITE_API_BASE_URL`, then set the actual UI origin as `CORS_ALLOWED_ORIGINS` on the API and redeploy it. The static site rewrites deep links such as `/login` to the SPA. Use `/health/` to verify the API. [API deployment instructions](https://github.com/Ankushsup/warehouse-management-api/blob/main/README.md#hosting)
 
-Public hosted URLs are pending provisioning. Render's free API can have a cold start and its free PostgreSQL database expires 30 days after provisioning. The app uses one-hour login sessions, one shuttle, and UTC daily occupancy. The history before initial demo setup is synthetic. [Render free-tier limits](https://render.com/docs/free)
+On December 1, 2026, the hosted API returned healthy status over HTTPS. The API accepted CORS preflights for login and authenticated map requests from the deployed UI. An unrelated origin received no allow-origin header. All three demo accounts signed in successfully through the hosted UI in Chromium and received the expected role, map and controls. Render's free API can have a cold start. The free PostgreSQL database is scheduled to expire December 31, 2026. The app uses one-hour login sessions, one shuttle, and UTC daily occupancy. The history before initial demo setup is synthetic. [Render free-tier limits](https://render.com/docs/free)
